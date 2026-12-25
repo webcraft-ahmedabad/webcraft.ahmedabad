@@ -98,3 +98,15 @@ const nio = new IntersectionObserver(entries => {
   });
 }, { rootMargin: "-40% 0px -55% 0px" });
 sections.forEach(id => { const el = document.getElementById(id); if (el) nio.observe(el); });
+
+// Stagger swipe-up reveals within each group for a natural cascade
+document.querySelectorAll(".grid-3,.grid-2,.subjects-grid,.branches-grid,.stats-grid,.steps").forEach(group => {
+  group.querySelectorAll(".reveal").forEach((el, i) => el.style.transitionDelay = (i * 90) + "ms");
+});
+// Gentle hero parallax
+const heroBg = document.querySelector(".hero-bg img");
+if (heroBg && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+  addEventListener("scroll", () => {
+    if (scrollY < innerHeight) heroBg.style.transform = `translateY(${scrollY * 0.18}px) scale(1.08)`;
+  }, { passive: true });
+}
