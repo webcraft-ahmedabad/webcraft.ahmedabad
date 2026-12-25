@@ -1,5 +1,7 @@
 document.getElementById("heroImg").src = window.DESOUZA_IMAGES.hero;
 document.getElementById("studyImg").src = window.DESOUZA_IMAGES.study;
+document.querySelectorAll("[data-logo]").forEach(img => img.src = window.DESOUZA_IMAGES.logo);
+document.querySelector('link[rel="icon"]').href = window.DESOUZA_IMAGES.logo;
 // Desouza Institute of Commerce — interactions
 const PHONE = "919662422301";
 
@@ -72,3 +74,27 @@ document.getElementById("enquiryForm").addEventListener("submit", e => {
 });
 
 document.getElementById("year").textContent = new Date().getFullYear();
+
+// Scroll progress + back to top
+const progress = document.getElementById("scrollProgress");
+const backTop = document.getElementById("backTop");
+addEventListener("scroll", () => {
+  const h = document.documentElement;
+  progress.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + "%";
+  backTop.classList.toggle("show", scrollY > 700);
+}, { passive: true });
+backTop.addEventListener("click", () => scrollTo({ top: 0, behavior: "smooth" }));
+
+// Active nav highlight
+const sections = ["why","courses","subjects","method","reviews","branches","faq"];
+const navLinks = {};
+document.querySelectorAll(".nav a").forEach(a => navLinks[a.getAttribute("href").slice(1)] = a);
+const nio = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      Object.values(navLinks).forEach(a => a.classList.remove("active"));
+      navLinks[e.target.id]?.classList.add("active");
+    }
+  });
+}, { rootMargin: "-40% 0px -55% 0px" });
+sections.forEach(id => { const el = document.getElementById(id); if (el) nio.observe(el); });

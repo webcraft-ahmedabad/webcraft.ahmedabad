@@ -263,3 +263,29 @@ h2 em,h1 em{font-style:italic;color:var(--orange)}
   .enquiry{padding:28px 22px}
   .cta-actions .btn{width:100%}
 }
+
+/* --- v2: real logo, Instagram, experience --- */
+.scroll-progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--orange),#e1306c,#833ab4);z-index:100;transition:width .1s linear}
+.logo-img{width:56px;height:56px;border-radius:50%;background:#fff;padding:2px;box-shadow:0 8px 22px -8px rgba(10,31,68,.45);object-fit:cover;flex-shrink:0}
+.footer .logo-img{width:60px;height:60px}
+.btn-instagram{background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);color:#fff;border:none;box-shadow:0 12px 26px -10px rgba(214,41,118,.65)}
+.btn-instagram:hover{transform:translateY(-2px);box-shadow:0 18px 32px -10px rgba(214,41,118,.7)}
+.btn-instagram svg{flex-shrink:0}
+.header-cta .btn-instagram{padding:12px 20px}
+.hero-ig{display:inline-flex;align-items:center;gap:9px;margin-top:26px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#fff;padding:11px 20px;border-radius:999px;font-weight:600;backdrop-filter:blur(6px);transition:.25s;flex-wrap:wrap}
+.hero-ig:hover{background:linear-gradient(45deg,#fa7e1e,#d62976,#962fbf);transform:translateY(-2px)}
+.hero-ig span{color:#ffd9ec;font-size:.9rem}
+.ig-section{padding:80px 0;background:linear-gradient(160deg,#fff7ee,#ffeef6)}
+.ig-card{display:grid;grid-template-columns:auto 1fr auto;gap:40px;align-items:center;background:#fff;border-radius:28px;padding:44px;box-shadow:var(--shadow);border:1px solid #f6dfec;position:relative;overflow:hidden}
+.ig-card::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:linear-gradient(90deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)}
+.ig-logo{width:128px;height:128px;border-radius:50%;background:#fff;padding:3px;box-shadow:0 18px 40px -14px rgba(38,52,143,.55);object-fit:cover}
+.ig-copy p{color:var(--muted);margin-top:12px;max-width:520px}
+.ig-action{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.ig-action small{color:var(--muted)}
+.back-top{position:fixed;left:22px;bottom:22px;width:52px;height:52px;border-radius:50%;border:none;background:var(--navy);color:#fff;font-size:1.3rem;cursor:pointer;box-shadow:var(--shadow-sm);opacity:0;pointer-events:none;transform:translateY(12px);transition:.3s;z-index:60}
+.back-top.show{opacity:1;pointer-events:auto;transform:none}
+.back-top:hover{background:var(--orange)}
+.nav a.active{color:var(--orange)}
+.nav a.active::after{width:100%}
+@media(max-width:1024px){.ig-card{grid-template-columns:1fr;text-align:center;justify-items:center;padding:36px 26px}.ig-copy .eyebrow{justify-content:center}}
+@media(max-width:640px){.header-cta .btn-instagram{display:none}.back-top{bottom:78px}.hero-ig{font-size:.92rem}}
