@@ -295,7 +295,7 @@ h2 em,h1 em{font-style:italic;color:var(--orange)}
 /* --- v3: realistic swipe-up motion --- */
 html{scroll-behavior:smooth}
 .reveal{opacity:0;transform:translateY(44px) scale(.985);filter:blur(4px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .95s cubic-bezier(.22,1,.36,1),filter .9s cubic-bezier(.22,1,.36,1);will-change:opacity,transform}
-.reveal.in{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+.reveal.visible{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
 .hero-copy>*{animation:riseIn 1s cubic-bezier(.22,1,.36,1) both}
 .hero-copy>*:nth-child(1){animation-delay:.05s}.hero-copy>*:nth-child(2){animation-delay:.16s}
 .hero-copy>*:nth-child(3){animation-delay:.28s}.hero-copy>*:nth-child(4){animation-delay:.4s}
